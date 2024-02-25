@@ -1,0 +1,5 @@
+RewriteRule ^(.*)troopertracker(.*)$ https://www.fl501st.com/troop-tracker/ [L,R=301]
+RewriteRule ^(.*)trooper-tracker(.*)$ https://www.fl501st.com/troop-tracker/ [L,R=301]
+RewriteRule ^(.*)trooptracker/event.php(.*)$ https://www.fl501st.com/troop-tracker/ [L,R=301]
+RewriteRule ^(.*)trooptracker(.*)$ https://www.fl501st.com/troop-tracker/ [L,R=301]
+RewriteRule ^(.*)trooptrackerv4(.*)$ https://www.fl501st.com/troop-tracker/ [L,R=301]
