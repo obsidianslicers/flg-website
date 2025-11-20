@@ -60,14 +60,19 @@
 					<div class="container">
 						<div class="row aln-center">
 							<?php
-							if(isset($_GET['page']))
-							{
-								include 'assets/site/' . $_GET['page'] . '.php';
+							$validPages = [
+								'home'   => 'home.php',
+								'roster' => 'roster.php',
+								'support'  => 'support.php',
+							];
+
+							$page = $_GET['page'] ?? 'home';
+
+							if (!array_key_exists($page, $validPages)) {
+								$page = 'home';
 							}
-							else
-							{
-								include 'assets/site/home.php';
-							}
+
+							include __DIR__ . '/assets/site/' . $validPages[$page];
 							?>
 						</div>
 					</div>
