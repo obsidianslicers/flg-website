@@ -34,14 +34,14 @@
 		</section>
 
 </div>
-<div class="col-4 col-6-medium col-12-small">
+<div class="col-4 col-6-medium col-12-small instagram-col">
 
 	<!-- Box #2 -->
 		<section>
 			<header>
 				<h2>Instagram Updates</h2>
 				</header>
-				<iframe src="https://www.instagram.com/p/CCOKKY0g2T9/embed" width="320" height="400" frameborder="0" scrolling="no" allowtransparency="true"></iframe>
+				<iframe src="https://www.instagram.com/p/CCOKKY0g2T9/embed" width="320" frameborder="0" scrolling="no" allowtransparency="true"></iframe>
 		</section>
 
 </div>
