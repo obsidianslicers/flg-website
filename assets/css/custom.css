@@ -141,7 +141,7 @@
 
 @media screen and (max-width: 980px) {
     #titleBar .title img {
-        height: 32px;
+        height: 75px;
         width: auto;
         vertical-align: middle;
     }

@@ -23,8 +23,6 @@
 								<!-- Nav -->
 									<nav id="nav">
 										<a href="index.php">Home</a>
-										<a href="join/">Join</a>
-										<a href="groups/">Groups</a>
 										<a href="https://www.fl501st.com/boards/">Forums</a>
 										<a href="https://www.fl501st.com/troop-tracker/">Troop Tracker</a>
 										<a href="index.php?page=roster">Roster</a>
