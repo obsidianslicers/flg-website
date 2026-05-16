@@ -4,7 +4,7 @@
 	<section class="recruit-section">
 		<div class="recruit-header">
 			<span class="recruit-overline">The Empire Is Recruiting</span>
-			<p class="recruit-tagline">"It is possible to commute a sentence of death to one of service to the Empire." &mdash; Emperor Palpatine</p>
+			<p class="recruit-tagline">"We will watch your career with great interest." &mdash; Supreme Chancellor Palpatine</p>
 		</div>
 		<div class="recruit-grid">
 			<a href="join/" class="recruit-card">
