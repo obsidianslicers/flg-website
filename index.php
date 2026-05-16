@@ -6,6 +6,7 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
 		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="assets/css/custom.css" />
 	</head>
 	<body>
 		<div id="page-wrapper">
@@ -22,9 +23,11 @@
 								<!-- Nav -->
 									<nav id="nav">
 										<a href="index.php">Home</a>
+										<a href="join/">Join</a>
+										<a href="groups/">Groups</a>
 										<a href="https://www.fl501st.com/boards/">Forums</a>
 										<a href="https://www.fl501st.com/troop-tracker/">Troop Tracker</a>
-										<a href="https://www.fl501st.com/index.php?page=roster">Roster</a>
+										<a href="index.php?page=roster">Roster</a>
 										<a href="https://www.501st.com/">501st Legion</a>
 										<a href="https://www.501st.com/request.php">Request An Appearance</a>
 									</nav>
@@ -40,10 +43,12 @@
 									<!-- Banner Copy -->
 										<p>The Florida Garrison is a part of a worldwide Star Wars costuming organization, the 501st Legion, and is divided into five squads covering the state.</p>
 										<a href="https://www.501st.com/request.php" class="button-large" target="_blank">Request Appearance</a><br><br>
-										<a href="https://www.facebook.com/FloridaGarrison501st/" target="_blank"><img src="assets/images/facebook.png" height="75"></a>&nbsp;&nbsp;&nbsp;
-										<a href="https://twitter.com/floridagarrison" target="_blank"><img src="assets/images/twitter.png" height="75"></a>&nbsp;&nbsp;&nbsp;
-										<a href="https://www.youtube.com/c/FloridaGarrison501st" target="_blank"><img src="assets/images/youtube.png" height="75"></a>&nbsp;&nbsp;&nbsp;
-										<a href="https://www.instagram.com/floridagarrison501st" target="_blank"><img src="assets/images/instagram.png" height="75"></a>
+										<div class="social-icons">
+											<a href="https://www.facebook.com/FloridaGarrison501st/" target="_blank"><img src="assets/images/facebook.png" alt="Facebook"></a>
+											<a href="https://twitter.com/floridagarrison" target="_blank"><img src="assets/images/twitter.png" alt="Twitter"></a>
+											<a href="https://www.youtube.com/c/FloridaGarrison501st" target="_blank"><img src="assets/images/youtube.png" alt="YouTube"></a>
+											<a href="https://www.instagram.com/floridagarrison501st" target="_blank"><img src="assets/images/instagram.png" alt="Instagram"></a>
+										</div>
 
 								</div>
 								<div class="col-6 col-12-medium imp-medium">

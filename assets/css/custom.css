@@ -1,0 +1,108 @@
+/* Nav hover underline animation */
+#header nav a {
+    position: relative;
+    padding-bottom: 6px;
+    transition: color 0.2s ease;
+}
+
+#header nav a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #ED391B;
+    transition: width 0.2s ease;
+}
+
+#header nav a:hover::after {
+    width: 100%;
+}
+
+/* Social icons - clean flex layout, replaces &nbsp; gaps */
+.social-icons {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 1.25em;
+    flex-wrap: wrap;
+}
+
+.social-icons a {
+    display: inline-flex;
+    text-decoration: none;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.social-icons a:hover {
+    transform: translateY(-4px);
+    opacity: 0.8;
+}
+
+.social-icons img {
+    height: 58px;
+    width: 58px;
+    object-fit: contain;
+}
+
+/* Content section cards: accent top border + hover lift */
+#content section {
+    border-top: 3px solid #ED391B;
+    border-radius: 0 0 4px 4px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#content section:hover {
+    transform: translateY(-3px);
+    box-shadow: 4px 8px 24px rgba(0, 0, 0, 0.13);
+}
+
+/* Divider line under content h2 */
+#content h2 {
+    padding-bottom: 0.45em;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 0.75em;
+}
+
+/* Button: subtle lift on hover */
+.button-large {
+    letter-spacing: 0.04em;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.button-large:hover {
+    transform: translateY(-2px);
+}
+
+/* Keep banner iframe from overflowing on narrow screens */
+#banner iframe {
+    max-width: 100%;
+    height: auto;
+    min-height: 320px;
+}
+
+/* Copyright: slightly smaller text, tinted background */
+#copyright {
+    font-size: 0.85em;
+    line-height: 2em;
+    background: #e8ecef;
+}
+
+/* Tighten nav spacing slightly on large screens */
+@media screen and (min-width: 1280px) {
+    #header nav a {
+        margin-left: 46px;
+    }
+}
+
+@media screen and (max-width: 736px) {
+    .social-icons img {
+        height: 48px;
+        width: 48px;
+    }
+
+    .social-icons {
+        gap: 10px;
+    }
+}
