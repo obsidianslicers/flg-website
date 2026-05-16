@@ -12,7 +12,7 @@
     left: 0;
     width: 0;
     height: 2px;
-    background: #ED391B;
+    background: #0068a9;
     transition: width 0.2s ease;
 }
 
@@ -48,7 +48,7 @@
 
 /* Content section cards: accent top border + hover lift */
 #content section {
-    border-top: 3px solid #ED391B;
+    border-top: 3px solid #0068a9;
     border-radius: 0 0 4px 4px;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
@@ -58,6 +58,11 @@
     box-shadow: 4px 8px 24px rgba(0, 0, 0, 0.13);
 }
 
+/* Override red link color in content area */
+#content a {
+    color: #0068a9;
+}
+
 /* Divider line under content h2 */
 #content h2 {
     padding-bottom: 0.45em;
@@ -65,14 +70,25 @@
     margin-bottom: 0.75em;
 }
 
-/* Button: subtle lift on hover */
+/* Button: blue override + subtle lift on hover */
 .button-large {
+    background-image: linear-gradient(top, #0077bf, #0068a9);
+    background-color: #0068a9;
+    box-shadow: inset 0px 0px 0px 1px rgba(0, 0, 0, 0.75), inset 0px 2px 0px 0px rgba(150, 200, 255, 0.4), inset 0px 0px 0px 2px rgba(80, 160, 220, 0.85), 3px 3px 3px 1px rgba(0, 0, 0, 0.15);
     letter-spacing: 0.04em;
     transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .button-large:hover {
+    background-image: linear-gradient(top, #0088d4, #0077bf);
+    background-color: #0077bf;
+    box-shadow: inset 0px 0px 0px 1px rgba(0, 0, 0, 0.75), inset 0px 2px 0px 0px rgba(150, 200, 255, 0.4), inset 0px 0px 0px 2px rgba(80, 160, 220, 0.85), 3px 3px 3px 1px rgba(0, 0, 0, 0.15);
     transform: translateY(-2px);
+}
+
+.button-large:active {
+    background-image: linear-gradient(top, #004f80, #0068a9);
+    background-color: #004f80;
 }
 
 /* Slideshow frame */
@@ -85,7 +101,7 @@
 }
 
 .slideshow-label {
-    background: linear-gradient(135deg, #ED391B 0%, #c01500 100%);
+    background: linear-gradient(135deg, #0068a9 0%, #004f80 100%);
     color: #fff;
     font-size: 0.78em;
     font-weight: 400;
