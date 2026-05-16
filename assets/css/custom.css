@@ -1,3 +1,24 @@
+/* Header — deep navy replacing the default gray */
+#header {
+    background: #001e36;
+    border-bottom: solid 1px #001020;
+    box-shadow: inset 0px -1px 0px 0px #003058;
+}
+
+#header nav a {
+    color: #ffffff;
+}
+
+#header nav a:hover {
+    color: #ffffff;
+}
+
+/* Mobile title bar — match header */
+#titleBar {
+    background: #001e36;
+    box-shadow: inset 0px -1px 0px 0px #003058, 0px 1px 7px 0px rgba(0, 0, 0, 0.6);
+}
+
 /* Nav hover underline animation */
 #header nav a {
     position: relative;
