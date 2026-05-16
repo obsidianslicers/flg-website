@@ -27,7 +27,7 @@
 										<a href="https://www.fl501st.com/troop-tracker/">Troop Tracker</a>
 										<a href="index.php?page=roster">Roster</a>
 										<a href="https://www.501st.com/">501st Legion</a>
-										<a href="https://www.501st.com/request.php">Request An Appearance</a>
+										<a href="join/">Join</a>
 									</nav>
 
 							</div>
