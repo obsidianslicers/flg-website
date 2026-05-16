@@ -1,8 +1,13 @@
-/* Header — deep navy replacing the default gray */
+/* Header — deep navy on the logo/nav bar only */
 #header {
     background: #001e36;
     border-bottom: solid 1px #001020;
     box-shadow: inset 0px -1px 0px 0px #003058;
+}
+
+/* Banner — restore original dark gray so it reads as a separate section */
+#banner {
+    background: #3B4346;
 }
 
 #header nav a {
