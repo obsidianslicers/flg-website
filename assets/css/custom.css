@@ -139,6 +139,14 @@
     }
 }
 
+@media screen and (max-width: 980px) {
+    #titleBar .title img {
+        height: 32px;
+        width: auto;
+        vertical-align: middle;
+    }
+}
+
 @media screen and (max-width: 736px) {
     .social-icons img {
         height: 48px;
