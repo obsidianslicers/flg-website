@@ -52,7 +52,10 @@
 
 								</div>
 								<div class="col-6 col-12-medium imp-medium">
-									<iframe src="https://www.fl501st.com/troop-tracker/api.php?photos=1&amount=10&slideshow=1" height="350" width="640" frameBorder="0"></iframe>
+									<div class="slideshow-frame">
+										<div class="slideshow-label">Recent Troop Photos</div>
+										<iframe src="https://www.fl501st.com/troop-tracker/api.php?photos=1&amount=10&slideshow=1" frameborder="0" allowtransparency="true"></iframe>
+									</div>
 								</div>
 
 							</div>
