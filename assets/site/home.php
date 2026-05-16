@@ -1,3 +1,28 @@
+<div class="col-12">
+
+	<!-- Recruitment Panel -->
+	<section class="recruit-section">
+		<div class="recruit-header">
+			<span class="recruit-overline">The Empire Is Recruiting</span>
+			<p class="recruit-tagline">"It is possible to commute a sentence of death to one of service to the Empire." &mdash; Emperor Palpatine</p>
+		</div>
+		<div class="recruit-grid">
+			<a href="join/" class="recruit-card">
+				<div class="recruit-card-eyebrow">Enlist Now</div>
+				<h2>Join the 501st Legion</h2>
+				<p>Learn the requirements, explore costume options, and take your first steps toward becoming an officially recognized member of the galaxy's finest costuming organization.</p>
+				<span class="recruit-card-btn">View Joining Information &rarr;</span>
+			</a>
+			<a href="groups/" class="recruit-card">
+				<div class="recruit-card-eyebrow">Locate Your Unit</div>
+				<h2>Find Your Local Squad</h2>
+				<p>The Florida Garrison is divided into five squads spanning the state. Find the group nearest to you, connect with fellow troopers, and join the ranks in your region.</p>
+				<span class="recruit-card-btn">Browse Groups &rarr;</span>
+			</a>
+		</div>
+	</section>
+
+</div>
 <div class="col-4 col-12-medium">
 
 	<!-- Box #1 -->
