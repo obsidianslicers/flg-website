@@ -49,13 +49,12 @@
 										</div>
 
 								</div>
-								<div class="col-6 col-12-medium imp-medium">
-									<div class="slideshow-frame">
-										<div class="slideshow-label">Recent Troop Photos</div>
-										<iframe src="https://www.fl501st.com/troop-tracker/api.php?photos=1&amount=10&slideshow=1" frameborder="0" allowtransparency="true"></iframe>
+									<div class="col-6 col-12-medium imp-medium">
+										<div class="slideshow-frame">
+											<div class="slideshow-label">Recent Troop Photos</div>
+											<iframe src="https://tracker.fl501st.com/api?photos=1&amount=10&slideshow=1" frameborder="0" allowtransparency="true"></iframe>
+										</div>
 									</div>
-								</div>
-
 							</div>
 						</div>
 					</div>
