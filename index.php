@@ -24,7 +24,7 @@
 									<nav id="nav">
 										<a href="index.php">Home</a>
 										<a href="https://www.fl501st.com/boards/">Forums</a>
-										<a href="https://www.fl501st.com/troop-tracker/">Troop Tracker</a>
+										<a href="https://tracker.fl501st.com/">Troop Tracker</a>
 										<a href="index.php?page=roster">Roster</a>
 										<a href="https://www.501st.com/">501st Legion</a>
 										<a href="join/">Join</a>
