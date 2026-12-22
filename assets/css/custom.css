@@ -255,6 +255,80 @@ select:focus-visible,
     text-transform: uppercase;
 }
 
+.slideshow {
+    --height: 400px;
+    position: relative;
+    height: var(--height);
+    overflow: hidden;
+}
+
+/* The whole photo at its real shape, over a blurred copy that fills the gaps */
+.slideshow-photo {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.slideshow-photo.reshaped {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(100%, var(--height) * var(--ratio));
+    height: auto;
+    aspect-ratio: var(--ratio);
+    object-fit: fill;
+    transform: translate(-50%, -50%) rotate(var(--turn));
+}
+
+/* Turned a quarter, so its width runs up the frame and its height across */
+.slideshow-photo.sideways {
+    width: min(100% * var(--ratio), var(--height));
+}
+
+.slideshow-backdrop {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(22px) brightness(0.5);
+    transform: scale(1.15);
+}
+
+.slideshow button {
+    position: absolute;
+    top: 50%;
+    width: 44px;
+    height: 56px;
+    padding: 0 0 6px;
+    border: 0;
+    background: rgba(5, 11, 18, 0.65);
+    color: #fff;
+    font-size: 34px;
+    line-height: 1;
+    cursor: pointer;
+    transform: translateY(-50%);
+}
+
+.slideshow button:hover {
+    background: var(--blue-deep);
+}
+
+.slideshow button:focus-visible {
+    outline: 3px solid var(--blue-bright);
+    outline-offset: -3px;
+}
+
+.slideshow-previous {
+    left: 0;
+}
+
+.slideshow-next {
+    right: 0;
+}
+
 .slideshow-frame iframe {
     display: block;
     width: 100%;
@@ -801,6 +875,10 @@ select:focus-visible,
     #content .recruit-card {
         padding-right: 22px;
         padding-left: 22px;
+    }
+
+    .slideshow {
+        --height: 280px;
     }
 
     .slideshow-frame iframe {

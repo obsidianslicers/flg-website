@@ -9,10 +9,7 @@
 			<p>We are the Florida Garrison of the 501st Legion, serving Florida since 2001. Three steps get you started.</p>
 			<img class="join-logo" src="assets/images/logo.png" alt="" width="200" height="200">
 		</div>
-		<div class="slideshow-frame">
-			<div class="slideshow-label">Recent Troop Photos</div>
-			<iframe src="https://tracker.fl501st.com/api?photos=1&amp;amount=10&amp;slideshow=1" title="Recent troop photos" loading="lazy"></iframe>
-		</div>
+		<?php include __DIR__ . '/slideshow.php'; ?>
 	</section>
 
 </div>

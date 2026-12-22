@@ -115,10 +115,7 @@ function navCurrent(string $id, string $pageId): string
 
 								</div>
 									<div class="col-6 col-12-medium imp-medium">
-										<div class="slideshow-frame">
-											<div class="slideshow-label">Recent Troop Photos</div>
-											<iframe src="https://tracker.fl501st.com/api?photos=1&amp;amount=10&amp;slideshow=1" title="Recent troop photos" loading="lazy"></iframe>
-										</div>
+										<?php include __DIR__ . '/assets/site/slideshow.php'; ?>
 									</div>
 							</div>
 						</div>
