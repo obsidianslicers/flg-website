@@ -22,7 +22,8 @@ Open <http://localhost:8000>. The roster, troop photos and social feeds load fro
 | --- | --- |
 | The header, menu, banner, social links or copyright text | `index.php` |
 | The home page | `assets/site/home.php` |
-| The roster page | `assets/site/roster.php` |
+| The roster page's layout | `assets/site/roster.php` |
+| How the roster is fetched from the Troop Tracker | `assets/site/data/roster.php` |
 | The Troop Tracker app support page | `assets/site/support.php` |
 | The Join page | `assets/site/join.php` |
 | The Squads page and garrison-wide groups | `assets/site/groups.php` |
@@ -64,7 +65,7 @@ A page that isn't in `$pages` shows "Page Not Found".
 
 These parts of the site can't be changed in this repo:
 
-- **Roster and recent troop photos** come from the [Troop Tracker](https://tracker.fl501st.com/), which has [its own repo](https://github.com/obsidianslicers/trooper-tracker).
+- **Roster and recent troop photos** come from the [Troop Tracker](https://tracker.fl501st.com/), which has [its own repo](https://github.com/obsidianslicers/trooper-tracker). The server fetches the roster and keeps a copy for ten minutes. If it can't, the tracker's own page is shown in a frame.
 - **Facebook updates** are an embed that follows the garrison's page.
 - **The forums** at `/boards/` are separate software.
 
