@@ -1,7 +1,7 @@
 <?php
 require __DIR__ . '/data/roster.php';
 
-$sections = parseRoster(fetchRosterHtml());
+$sections = garrisonRoster();
 ?>
 <?php if ($sections): ?>
 <div class="col-12">
@@ -21,9 +21,9 @@ $sections = parseRoster(fetchRosterHtml());
 			<ul class="roster-grid">
 				<?php foreach ($section['members'] as $member): ?>
 				<li>
-					<img src="<?= htmlspecialchars($member['image']) ?>" alt="" width="75" height="101" loading="lazy">
+					<img src="<?= htmlspecialchars($member['photo']) ?>" alt="" width="75" height="101" loading="lazy">
 					<span class="roster-name"><?= htmlspecialchars($member['name']) ?></span>
-					<span class="roster-id"><?= htmlspecialchars($member['id']) ?></span>
+					<span class="roster-id"><?= htmlspecialchars($member['identifier']) ?></span>
 				</li>
 				<?php endforeach; ?>
 			</ul>
