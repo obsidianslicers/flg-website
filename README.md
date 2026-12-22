@@ -6,7 +6,7 @@ It is plain PHP, HTML and CSS. There is no build step, database or package manag
 
 ## Run it on your computer
 
-You need PHP 7 or newer.
+You need PHP 7.1 or newer.
 
 ```sh
 git clone https://github.com/obsidianslicers/flg-website.git
@@ -24,39 +24,48 @@ Open <http://localhost:8000>. The roster, troop photos and social feeds load fro
 | The home page | `assets/site/home.php` |
 | The roster page | `assets/site/roster.php` |
 | The Troop Tracker app support page | `assets/site/support.php` |
-| The Join page | `join/index.html` |
-| The Groups page (Facebook groups, Discord and squads) | `groups/index.html` |
+| The Join page | `assets/site/join.php` |
+| The Squads page and garrison-wide groups | `assets/site/groups.php` |
+| Squad names, counties, Facebook links and emblem positions | `assets/site/data/squads.php` |
+| Squad emblems | `assets/images/squads/` |
+| The county map and squad finder | `assets/site/squad-finder.php` and `assets/js/squad-finder.js` |
 | Colors and styling | `assets/css/custom.css` |
 | Pictures | `assets/images/` |
 | Redirects from old Troop Tracker addresses | `.htaccess` |
 
-`assets/css/main.css` and the files in `assets/js/` come from the site's template. Put your own styles in `custom.css`, which loads after `main.css` and overrides it.
+`assets/css/main.css` and the other files in `assets/js/` come from the site's template. Put your own styles in `custom.css`, which loads after `main.css` and overrides it.
+
+`join/index.html` and `groups/index.html` only redirect to the new pages, so old links and QR codes keep working.
 
 ## Add a page
 
 Pages in `assets/site/` appear inside the shared header and footer, at `index.php?page=NAME`.
 
 1. Create the page, for example `assets/site/events.php`. Include only the page's own content, starting with a column such as `<div class="col-12">`.
-2. Add it to the `$validPages` list in `index.php`:
+2. Add it to the `$pages` list in `index.php`:
 
    ```php
-   'events' => 'events.php',
+   'events' => [
+   	'file' => 'events.php',
+   	'title' => 'Events | Florida Garrison',
+   	'description' => 'Upcoming Florida Garrison events.',
+   ],
    ```
 
 3. Add a link to the menu in `index.php`:
 
    ```html
-   <a href="index.php?page=events">Events</a>
+   <a href="index.php?page=events"<?= navCurrent('events', $pageId) ?>>Events</a>
    ```
 
-A page that isn't in `$validPages` shows the home page instead.
+A page that isn't in `$pages` shows "Page Not Found".
 
 ## Content from other places
 
 These parts of the site can't be changed in this repo:
 
 - **Roster and recent troop photos** come from the [Troop Tracker](https://tracker.fl501st.com/), which has [its own repo](https://github.com/obsidianslicers/trooper-tracker).
-- **Facebook and Instagram updates** are embeds. The Facebook box follows the garrison's page, but the Instagram box shows one fixed post. To show a newer one, change its address in `assets/site/home.php`.
+- **Facebook updates** are an embed that follows the garrison's page.
 - **The forums** at `/boards/` are separate software.
 
 ## Make a change
@@ -92,4 +101,4 @@ If `DEPLOY_PATH` is missing, or was saved as a secret, the deploy is skipped.
 ## Credits
 
 - Main site design: [Halcyonic by HTML5 UP](https://html5up.net), used under the [CCA 3.0 license](https://html5up.net/license)
-- Join and Groups pages: template by Brandon Nilsson, who asks that the credit in those files stays in place
+- County outlines: US Census Bureau, through [us-atlas](https://github.com/topojson/us-atlas)

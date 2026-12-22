@@ -1,6 +1,5 @@
-<div class="col-4 col-12-medium">
+<div class="col-8 col-12-medium">
 
-	<!-- Box #1 -->
 		<section>
 			<header>
 				<h2>Troop Tracker App Support</h2>
