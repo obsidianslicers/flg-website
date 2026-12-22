@@ -30,7 +30,7 @@ foreach ($squads as $squadId => $squad) {
 			<noscript><p><a href="index.php?page=groups">See every squad and its counties</a></p></noscript>
 		</div>
 		<div class="finder-map">
-			<div class="map-frame">
+			<div class="map-frame" tabindex="-1">
 				<svg viewBox="0 0 600 560" role="img" aria-label="Map of Florida's counties, colored by squad">
 					<?php foreach ($countyPaths as $county => $path): ?>
 					<path class="county squad-<?= $squadByCounty[$county] ?>" data-county="<?= htmlspecialchars($county) ?>" d="<?= $path ?>"><title><?= htmlspecialchars($county . ' County: ' . $squads[$squadByCounty[$county]]['name']) ?></title></path>

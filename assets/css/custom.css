@@ -584,6 +584,10 @@ select:focus-visible,
     opacity: 0.4;
 }
 
+.map-frame:focus {
+    outline: none;
+}
+
 .map-reset {
     display: block;
     width: 100%;
