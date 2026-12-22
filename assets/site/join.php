@@ -20,7 +20,8 @@
 			</li>
 			<li>
 				<h3>Meet your squad</h3>
-				<p>Say hello in the newbies section of our forums, then find the recruit group for your part of the state.</p>
+				<p>Register on our forums and say hello in the newbies section, then find the recruit group for your part of the state.</p>
+				<a class="link-button" href="https://www.fl501st.com/boards/index.php?register/">Register on the forums</a>
 				<a class="link-button" href="https://www.fl501st.com/boards/index.php?forums/newbies.5/">Newbies forum</a>
 				<a class="link-button" href="index.php?page=groups">Find your squad</a>
 			</li>
@@ -35,7 +36,7 @@
 			<h2>Not Costuming?</h2>
 		</header>
 		<p>Handlers can ask for access to the Troop Tracker.</p>
-		<a class="link-button link-button-single" href="https://www.fl501st.com/troop-tracker/index.php?action=requestaccess">Handler access request form</a>
+		<a class="link-button link-button-single" href="https://tracker.fl501st.com/signup">Sign up for the Troop Tracker</a>
 	</section>
 
 </div>
