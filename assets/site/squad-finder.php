@@ -31,6 +31,9 @@ foreach ($squads as $squadId => $squad) {
 				<?php foreach ($countyPaths as $county => $path): ?>
 				<path class="county squad-<?= $squadByCounty[$county] ?>" data-county="<?= htmlspecialchars($county) ?>" d="<?= $path ?>"><title><?= htmlspecialchars($county . ' County: ' . $squads[$squadByCounty[$county]]['name']) ?></title></path>
 				<?php endforeach; ?>
+				<?php foreach ($squads as $squadId => $squad): [$left, $top, $width, $height] = $squad['emblem']; ?>
+				<image class="emblem" data-squad="<?= $squadId ?>" href="assets/images/squads/<?= $squadId ?>.webp" x="<?= $left ?>" y="<?= $top ?>" width="<?= $width ?>" height="<?= $height ?>" />
+				<?php endforeach; ?>
 			</svg>
 			<ul class="finder-legend">
 				<?php foreach ($squads as $squadId => $squad): ?>

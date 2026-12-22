@@ -23,6 +23,7 @@
 <div class="col-4 col-6-medium col-12-small squad-col">
 
 	<section class="squad-card squad-<?= $squadId ?>" id="<?= $squadId ?>">
+		<img class="squad-emblem" src="assets/images/squads/<?= $squadId ?>.webp" alt="" loading="lazy">
 		<header>
 			<h2><?= htmlspecialchars($squad['name']) ?></h2>
 			<p><?= htmlspecialchars($squad['area']) ?></p>

@@ -63,6 +63,8 @@ function navCurrent(string $id, string $pageId): string
 		<meta property="og:image" content="https://www.fl501st.com/assets/images/logo.png" />
 		<?php endif; ?>
 		<link rel="icon" type="image/png" href="assets/images/logo.png" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&amp;family=Barlow:wght@400;500&amp;display=swap" />
 		<link rel="stylesheet" href="assets/css/main.css" />
 		<link rel="stylesheet" href="assets/css/custom.css" />
 	</head>
@@ -100,6 +102,8 @@ function navCurrent(string $id, string $pageId): string
 								<div class="col-6 col-12-medium">
 
 									<!-- Banner Copy -->
+										<p class="banner-eyebrow">501st Legion</p>
+										<h2 class="banner-title">Florida Garrison</h2>
 										<p>The Florida Garrison is a part of a worldwide Star Wars costuming organization, the 501st Legion, and is divided into five squads covering the state.</p>
 										<a href="https://www.501st.com/request.php" class="button-large" target="_blank" rel="noopener">Request Appearance</a><br><br>
 										<div class="social-icons">

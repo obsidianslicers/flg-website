@@ -8,7 +8,9 @@
 	var data = JSON.parse(document.getElementById('squadData').textContent),
 		select = document.getElementById('countySelect'),
 		result = document.getElementById('finderResult'),
-		counties = finder.querySelectorAll('.county');
+		svg = finder.querySelector('svg'),
+		counties = finder.querySelectorAll('.county'),
+		emblems = finder.querySelectorAll('.emblem');
 
 	function element(tag, className, text) {
 		var node = document.createElement(tag);
@@ -18,7 +20,8 @@
 	}
 
 	function show(county) {
-		var squad = data.squads[data.counties[county]];
+		var squadId = data.counties[county],
+			squad = data.squads[squadId];
 
 		result.textContent = '';
 
@@ -26,14 +29,24 @@
 			var selected = path.getAttribute('data-county') === county;
 			path.classList.toggle('selected', selected);
 
-			// Later shapes are drawn on top, so move this one last to keep its outline visible.
+			// Later shapes are drawn on top, so move this one after the other counties
+			// to keep its outline visible. The emblems stay above it.
 			if (selected)
-				path.parentNode.appendChild(path);
+				svg.insertBefore(path, emblems[0]);
+		});
+
+		svg.classList.toggle('has-selection', !!squad);
+		emblems.forEach(function(emblem) {
+			emblem.classList.toggle('active', emblem.getAttribute('data-squad') === squadId);
 		});
 
 		if (!squad)
 			return;
 
+		var image = element('img', 'finder-emblem', '');
+		image.src = 'assets/images/squads/' + squadId + '.webp';
+		image.alt = '';
+		result.appendChild(image);
 		result.appendChild(element('p', 'finder-county', county + ' County is home to'));
 		result.appendChild(element('h3', 'finder-squad', squad.name));
 
@@ -50,7 +63,7 @@
 		show(select.value);
 	});
 
-	finder.querySelector('svg').addEventListener('click', function(event) {
+	svg.addEventListener('click', function(event) {
 		var path = event.target.closest('.county');
 
 		if (!path)
