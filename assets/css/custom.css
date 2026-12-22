@@ -550,9 +550,81 @@ select:focus-visible,
     margin: 0.4em 0 1em;
 }
 
+.social-col {
+    display: flex;
+}
+
+.social-col section {
+    width: 100%;
+}
+
+.social-col .instagram-media {
+    width: 100% !important;
+    max-width: 540px !important;
+}
+
+.join-steps li {
+    position: relative;
+}
+
+.join-icon {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 68px;
+    height: 68px;
+    fill: none;
+    stroke: var(--blue-bright);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.join-icon .solid {
+    fill: var(--blue-bright);
+}
+
+.join-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 40px;
+}
+
+.join-logo {
+    display: block;
+    width: 170px;
+    height: 170px;
+}
+
+.join-squads {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px 44px;
+    margin: 44px 0 0;
+    padding-top: 34px;
+    border-top: 1px solid var(--line);
+}
+
+.join-squads a {
+    display: block;
+    transition: transform 0.2s ease;
+}
+
+.join-squads a:hover {
+    transform: translateY(-4px);
+}
+
+.join-squads img {
+    display: block;
+    height: 120px;
+}
+
 .facebook-feed {
     display: block;
     width: 100%;
+    max-width: 500px;
     height: 600px;
     margin-bottom: 1em;
     border: 0;
@@ -736,6 +808,7 @@ select:focus-visible,
     }
 
     .finder-grid,
+    .join-intro,
     .join-steps {
         grid-template-columns: 1fr;
     }

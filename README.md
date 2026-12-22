@@ -66,7 +66,7 @@ A page that isn't in `$pages` shows "Page Not Found".
 These parts of the site can't be changed in this repo:
 
 - **Roster and recent troop photos** come from the [Troop Tracker](https://tracker.fl501st.com/), which has [its own repo](https://github.com/obsidianslicers/trooper-tracker). The server fetches the roster and keeps a copy for ten minutes. If it can't, the tracker's own page is shown in a frame.
-- **Facebook updates** are an embed that follows the garrison's page.
+- **Facebook and Instagram updates** are embeds that follow the garrison's pages.
 - **The forums** at `/boards/` are separate software.
 
 ## Make a change
