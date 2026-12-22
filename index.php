@@ -108,7 +108,7 @@ function navCurrent(string $id, string $pageId): string
 										<a href="https://www.501st.com/request.php" class="button-large" target="_blank" rel="noopener">Request Appearance</a><br><br>
 										<div class="social-icons">
 											<a href="https://www.facebook.com/FloridaGarrison501st/" target="_blank" rel="noopener"><img src="assets/images/facebook.png" alt="Facebook"></a>
-											<a href="https://twitter.com/floridagarrison" target="_blank" rel="noopener"><img src="assets/images/twitter.png" alt="Twitter"></a>
+											<a href="https://x.com/floridagarrison" target="_blank" rel="noopener"><img src="assets/images/x.svg" alt="X"></a>
 											<a href="https://www.youtube.com/c/FloridaGarrison501st" target="_blank" rel="noopener"><img src="assets/images/youtube.png" alt="YouTube"></a>
 											<a href="https://www.instagram.com/floridagarrison501st" target="_blank" rel="noopener"><img src="assets/images/instagram.png" alt="Instagram"></a>
 										</div>
