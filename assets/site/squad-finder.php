@@ -22,19 +22,25 @@ foreach ($squads as $squadId => $squad) {
 				<option value="<?= htmlspecialchars($county) ?>"><?= htmlspecialchars($county) ?></option>
 				<?php endforeach; ?>
 			</select>
-			<p class="finder-hint">You can also pick your county on the map.</p>
+			<p class="finder-hint">
+				<span class="hint-mouse">You can also pick your county on the map.</span>
+				<span class="hint-touch">Or tap your part of the state, then your county.</span>
+			</p>
 			<div class="finder-result" id="finderResult" aria-live="polite"></div>
 			<noscript><p><a href="index.php?page=groups">See every squad and its counties</a></p></noscript>
 		</div>
 		<div class="finder-map">
-			<svg viewBox="0 0 600 560" role="img" aria-label="Map of Florida's counties, colored by squad">
-				<?php foreach ($countyPaths as $county => $path): ?>
-				<path class="county squad-<?= $squadByCounty[$county] ?>" data-county="<?= htmlspecialchars($county) ?>" d="<?= $path ?>"><title><?= htmlspecialchars($county . ' County: ' . $squads[$squadByCounty[$county]]['name']) ?></title></path>
-				<?php endforeach; ?>
-				<?php foreach ($squads as $squadId => $squad): [$left, $top, $width, $height] = $squad['emblem']; ?>
-				<image class="emblem" data-squad="<?= $squadId ?>" href="assets/images/squads/<?= $squadId ?>.webp" x="<?= $left ?>" y="<?= $top ?>" width="<?= $width ?>" height="<?= $height ?>" />
-				<?php endforeach; ?>
-			</svg>
+			<div class="map-frame">
+				<svg viewBox="0 0 600 560" role="img" aria-label="Map of Florida's counties, colored by squad">
+					<?php foreach ($countyPaths as $county => $path): ?>
+					<path class="county squad-<?= $squadByCounty[$county] ?>" data-county="<?= htmlspecialchars($county) ?>" d="<?= $path ?>"><title><?= htmlspecialchars($county . ' County: ' . $squads[$squadByCounty[$county]]['name']) ?></title></path>
+					<?php endforeach; ?>
+					<?php foreach ($squads as $squadId => $squad): [$left, $top, $width, $height] = $squad['emblem']; ?>
+					<image class="emblem" data-squad="<?= $squadId ?>" href="assets/images/squads/<?= $squadId ?>.webp" x="<?= $left ?>" y="<?= $top ?>" width="<?= $width ?>" height="<?= $height ?>" />
+					<?php endforeach; ?>
+				</svg>
+				<button type="button" class="map-reset" id="mapReset" hidden>Show whole map</button>
+			</div>
 			<ul class="finder-legend">
 				<?php foreach ($squads as $squadId => $squad): ?>
 				<li><span class="swatch squad-<?= $squadId ?>"></span><?= htmlspecialchars($squad['name']) ?></li>
