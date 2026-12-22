@@ -522,6 +522,10 @@ select:focus-visible,
     text-transform: uppercase;
 }
 
+.hint-touch {
+    display: none;
+}
+
 .finder-map svg {
     display: block;
     width: 100%;
@@ -536,12 +540,15 @@ select:focus-visible,
     stroke: var(--hull);
     stroke-width: 1.2;
     stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
     cursor: pointer;
-    transition: filter 0.15s ease;
+    transition: filter 0.15s ease, opacity 0.3s ease;
 }
 
-.county:hover {
-    filter: brightness(1.35);
+@media (hover: hover) {
+    .county:hover {
+        filter: brightness(1.35);
+    }
 }
 
 .county.selected {
@@ -562,6 +569,61 @@ select:focus-visible,
 
 .finder-map .emblem.hidden {
     opacity: 0;
+}
+
+/* Zoomed in on one squad, for touch screens */
+.finder-map svg.zoomed {
+    overflow: hidden;
+}
+
+.zoomed .emblem {
+    opacity: 0 !important;
+}
+
+.zoomed .county.other-squad {
+    opacity: 0.4;
+}
+
+.map-reset {
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+    min-height: 44px;
+    padding: 8px 16px;
+    border: 1px solid #4b6d89;
+    background: var(--hull-raised);
+    color: var(--text-bright);
+    font-family: var(--display);
+    font-size: 1.05em;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+}
+
+.map-reset[hidden] {
+    display: none;
+}
+
+.map-reset:focus-visible {
+    outline: 3px solid var(--blue-bright);
+    outline-offset: 2px;
+}
+
+/* On touch screens the first tap picks a squad, so its emblem can be tapped too */
+@media (hover: none) {
+    svg:not(.zoomed) .emblem {
+        pointer-events: auto;
+    }
+}
+
+@media (hover: none), (max-width: 736px) {
+    .hint-mouse {
+        display: none;
+    }
+
+    .hint-touch {
+        display: inline;
+    }
 }
 
 .finder-legend {
@@ -889,6 +951,57 @@ select:focus-visible,
     .join-intro,
     .join-steps {
         grid-template-columns: 1fr;
+    }
+}
+
+/* Phones: list, map, result, legend, so the result never pushes the map around */
+@media screen and (max-width: 736px) {
+    .finder-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .finder-panel,
+    .finder-map {
+        display: contents;
+    }
+
+    .finder-result {
+        order: 1;
+        scroll-margin: 60px 0 20px;
+    }
+
+    .finder-legend {
+        order: 2;
+    }
+
+    .finder-result:not(:empty) {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        align-items: center;
+        gap: 0 18px;
+        margin-top: 18px;
+    }
+
+    .finder-emblem {
+        grid-row: span 2;
+        height: 84px;
+        margin: 0;
+    }
+
+    .finder-county {
+        align-self: end;
+    }
+
+    #content .finder-squad {
+        align-self: start;
+        margin: 0;
+        font-size: 1.7em;
+    }
+
+    .finder-result .link-button {
+        grid-column: 1 / -1;
     }
 }
 

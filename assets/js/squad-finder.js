@@ -10,7 +10,14 @@
 		result = document.getElementById('finderResult'),
 		svg = finder.querySelector('svg'),
 		counties = finder.querySelectorAll('.county'),
-		emblems = finder.querySelectorAll('.emblem');
+		emblems = finder.querySelectorAll('.emblem'),
+		reset = document.getElementById('mapReset'),
+		touch = window.matchMedia('(hover: none), (max-width: 736px)'),
+		still = window.matchMedia('(prefers-reduced-motion: reduce)'),
+		wholeMap = [0, 0, 600, 560],
+		view = wholeMap,
+		zoomed = '',
+		animation;
 
 	function element(tag, className, text) {
 		var node = document.createElement(tag);
@@ -19,11 +26,74 @@
 		return node;
 	}
 
-	function show(county) {
-		var squadId = data.counties[county],
+	// The part of the map that holds a squad's counties, in the whole map's proportions
+	// so the page doesn't jump.
+	function squadView(squadId) {
+		var left = Infinity, top = Infinity, right = -Infinity, bottom = -Infinity;
+
+		counties.forEach(function(path) {
+			if (data.counties[path.getAttribute('data-county')] !== squadId)
+				return;
+
+			var box = path.getBBox();
+			left = Math.min(left, box.x);
+			top = Math.min(top, box.y);
+			right = Math.max(right, box.x + box.width);
+			bottom = Math.max(bottom, box.y + box.height);
+		});
+
+		var scale = Math.max((right - left) / wholeMap[2], (bottom - top) / wholeMap[3]) * 1.08,
+			width = wholeMap[2] * scale,
+			height = wholeMap[3] * scale;
+
+		return [(left + right - width) / 2, (top + bottom - height) / 2, width, height];
+	}
+
+	function moveTo(target) {
+		var from = view,
+			started = performance.now();
+
+		cancelAnimationFrame(animation);
+
+		function step(now) {
+			var progress = still.matches ? 1 : Math.min(Math.max(now - started, 0) / 350, 1),
+				eased = 1 - Math.pow(1 - progress, 3);
+
+			view = target.map(function(end, i) {
+				return from[i] + (end - from[i]) * eased;
+			});
+			svg.setAttribute('viewBox', view.join(' '));
+
+			if (progress < 1)
+				animation = requestAnimationFrame(step);
+		}
+
+		animation = requestAnimationFrame(step);
+	}
+
+	// Counties are too small to press on a phone, so the map zooms to one squad at a time.
+	function zoom(squadId) {
+		if (squadId === zoomed)
+			return;
+
+		zoomed = squadId;
+		svg.classList.toggle('zoomed', squadId !== '');
+		reset.hidden = squadId === '';
+		counties.forEach(function(path) {
+			path.classList.toggle('other-squad', data.counties[path.getAttribute('data-county')] !== squadId);
+		});
+		moveTo(squadId ? squadView(squadId) : wholeMap);
+	}
+
+	// Shows a county's squad, or just a squad when only its area has been picked.
+	function show(county, pickedSquad) {
+		var squadId = county ? data.counties[county] : pickedSquad,
 			squad = data.squads[squadId];
 
 		result.textContent = '';
+
+		if (touch.matches)
+			zoom(squadId || '');
 
 		counties.forEach(function(path) {
 			var selected = path.getAttribute('data-county') === county;
@@ -47,7 +117,7 @@
 		image.src = 'assets/images/squads/' + squadId + '.webp';
 		image.alt = '';
 		result.appendChild(image);
-		result.appendChild(element('p', 'finder-county', county + ' County is home to'));
+		result.appendChild(element('p', 'finder-county', county ? county + ' County is home to' : 'Tap your county to make sure'));
 		result.appendChild(element('h3', 'finder-squad', squad.name));
 
 		Object.keys(squad.links).forEach(function(label) {
@@ -57,6 +127,10 @@
 			link.rel = 'noopener';
 			result.appendChild(link);
 		});
+
+		// On a phone the result is under the map, which can be below the screen.
+		if (touch.matches)
+			result.scrollIntoView({ block: 'nearest', behavior: still.matches ? 'auto' : 'smooth' });
 	}
 
 	select.addEventListener('change', function() {
@@ -64,13 +138,33 @@
 	});
 
 	svg.addEventListener('click', function(event) {
-		var path = event.target.closest('.county');
+		var path = event.target.closest('.county'),
+			emblem = event.target.closest('.emblem'),
+			county = path ? path.getAttribute('data-county') : '';
 
-		if (!path)
+		if (!path && !emblem)
 			return;
 
-		select.value = path.getAttribute('data-county');
-		show(select.value);
+		if (touch.matches && !zoomed) {
+			select.value = '';
+			show('', emblem ? emblem.getAttribute('data-squad') : data.counties[county]);
+			return;
+		}
+
+		select.value = county;
+		show(county);
+	});
+
+	reset.addEventListener('click', function() {
+		select.value = '';
+		show('');
+		select.focus({ preventScroll: true });
+	});
+
+	// Turning a tablet or resizing the window can leave the touch layout.
+	touch.addEventListener('change', function() {
+		if (!touch.matches)
+			zoom('');
 	});
 
 	// Hide an emblem while the mouse is over it, so the counties under it can be seen.
