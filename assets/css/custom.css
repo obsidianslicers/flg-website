@@ -185,7 +185,7 @@
 
 .recruit-tagline {
     font-size: 0.88em;
-    color: #8d9ca3;
+    color: #546b76;
     font-style: italic;
     margin: 0 !important;
     line-height: 1.5em;
@@ -234,7 +234,7 @@
 .recruit-card p {
     font-size: 0.92em;
     line-height: 1.75em;
-    color: #8d9ca3;
+    color: #546b76;
     margin-bottom: 1.5em !important;
 }
 
@@ -280,24 +280,6 @@
     }
 }
 
-/* Instagram section — stretch to match adjacent column heights */
-.instagram-col {
-    display: flex;
-    flex-direction: column;
-}
-
-.instagram-col section {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-}
-
-.instagram-col iframe {
-    flex: 1;
-    width: 100%;
-    min-height: 300px;
-}
-
 /* Roster loading spinner */
 .roster-wrap {
     position: relative;
@@ -312,7 +294,7 @@
     justify-content: center;
     gap: 16px;
     padding: 60px 0;
-    color: #8d9ca3;
+    color: #546b76;
     font-size: 1.1em;
     letter-spacing: 0.05em;
 }
@@ -360,5 +342,238 @@
 
     .social-icons {
         gap: 10px;
+    }
+}
+
+#copyright {
+    color: #546b76;
+}
+
+/* The theme's thinnest weight is hard to read at body size */
+body, input, select, textarea,
+#header nav,
+#banner p {
+    font-weight: 300;
+}
+
+#content header p {
+    margin: 0;
+}
+
+/* Keyboard access */
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    z-index: 20000;
+    padding: 12px 18px;
+    background: #fff;
+    color: #0068a9;
+}
+
+.skip-link:focus {
+    left: 12px;
+    top: 12px;
+}
+
+a:focus-visible,
+select:focus-visible,
+#header nav a:focus-visible {
+    outline: 3px solid #4db2f0;
+    outline-offset: 3px;
+}
+
+#header nav a[aria-current="page"]::after {
+    width: 100%;
+}
+
+/* Link buttons */
+#content .link-button {
+    display: block;
+    box-sizing: border-box;
+    margin-top: 10px;
+    padding: 12px 16px;
+    border: 1px solid #0068a9;
+    border-radius: 4px;
+    color: #0068a9;
+    line-height: 1.3em;
+    text-align: center;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+#content .link-button:hover {
+    background: #0068a9;
+    color: #fff;
+}
+
+.link-button-single {
+    max-width: 320px;
+}
+
+.link-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 0 14px;
+}
+
+/* Squad colors, shared by the map, the legend and the squad cards */
+.squad-parjai { --squad: #5d676c; }
+.squad-squad7 { --squad: #d3283d; }
+.squad-makaze { --squad: #d99a1c; }
+.squad-tampabay { --squad: #1f6fc0; }
+.squad-everglades { --squad: #178a57; }
+
+/* Squad finder */
+#content .squad-finder:hover {
+    transform: none;
+}
+
+.finder-grid {
+    display: grid;
+    grid-template-columns: minmax(200px, 2fr) 3fr;
+    gap: 30px;
+}
+
+.finder-panel label {
+    display: block;
+    margin-bottom: 10px;
+    line-height: 1.3em;
+}
+
+.finder-panel select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #8d9ca3;
+    border-radius: 4px;
+    background: #fff;
+    color: #373f42;
+    font-family: inherit;
+    font-size: 1em;
+}
+
+.finder-hint {
+    margin: 10px 0 24px;
+    font-size: 0.9em;
+}
+
+.finder-county {
+    margin: 0;
+}
+
+#content .finder-squad {
+    margin: 0 0 14px;
+    color: #373f42;
+    font-size: 1.9em;
+    line-height: 1.2em;
+}
+
+.finder-map svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.county {
+    fill: var(--squad);
+    stroke: #fff;
+    stroke-width: 1;
+    stroke-linejoin: round;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+}
+
+.county:hover {
+    opacity: 0.75;
+}
+
+.county.selected {
+    stroke: #001e36;
+    stroke-width: 4;
+}
+
+.finder-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+    margin: 16px 0 0;
+    font-size: 0.9em;
+}
+
+.swatch {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin-right: 7px;
+    border-radius: 2px;
+    background: var(--squad);
+}
+
+/* Squad cards */
+.squad-col {
+    display: flex;
+}
+
+#content .squad-card {
+    width: 100%;
+    border-top-color: var(--squad);
+}
+
+/* Join steps */
+.join-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 36px;
+    margin: 0;
+    counter-reset: step;
+}
+
+.join-steps li {
+    counter-increment: step;
+}
+
+.join-steps li::before {
+    content: counter(step);
+    display: block;
+    margin-bottom: 14px;
+    color: #0068a9;
+    font-size: 2.6em;
+    line-height: 1;
+}
+
+#content .join-steps h3 {
+    margin-bottom: 0.4em;
+    color: #373f42;
+    font-size: 1.4em;
+}
+
+.join-steps p {
+    margin-bottom: 1em;
+}
+
+.facebook-feed {
+    display: block;
+    width: 100%;
+    height: 600px;
+    margin-bottom: 1em;
+    border: 0;
+}
+
+#rosterFrame {
+    border: 0;
+}
+
+@media screen and (max-width: 736px) {
+    .finder-grid,
+    .join-steps {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
     }
 }
