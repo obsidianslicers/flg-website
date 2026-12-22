@@ -73,6 +73,27 @@
 		show(select.value);
 	});
 
+	// Hide an emblem while the mouse is over it, so the counties under it can be seen.
+	// Emblems ignore the mouse themselves, so compare positions instead of using :hover.
+	svg.addEventListener('pointermove', function(event) {
+		if (event.pointerType === 'touch')
+			return;
+
+		emblems.forEach(function(emblem) {
+			var box = emblem.getBoundingClientRect();
+
+			emblem.classList.toggle('hidden',
+				event.clientX >= box.left && event.clientX <= box.right &&
+				event.clientY >= box.top && event.clientY <= box.bottom);
+		});
+	});
+
+	svg.addEventListener('pointerleave', function() {
+		emblems.forEach(function(emblem) {
+			emblem.classList.remove('hidden');
+		});
+	});
+
 	// Browsers can restore the previous choice when someone comes back to the page.
 	if (select.value)
 		show(select.value);
