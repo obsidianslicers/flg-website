@@ -23,19 +23,33 @@
 	</section>
 
 </div>
-<div class="col-8 col-12-medium">
+<div class="col-12">
 
 	<?php include __DIR__ . '/squad-finder.php'; ?>
 
 </div>
-<div class="col-4 col-12-medium">
+<div class="col-6 col-12-medium social-col">
 
 	<section>
 		<header>
 			<h2>Facebook Updates</h2>
 		</header>
-		<iframe class="facebook-feed" title="Florida Garrison posts on Facebook" loading="lazy" src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2FFloridaGarrison501st%2F&amp;tabs=timeline&amp;width=340&amp;height=600&amp;small_header=true&amp;adapt_container_width=true&amp;hide_cover=true&amp;show_facepile=false" allow="encrypted-media"></iframe>
+		<iframe class="facebook-feed" title="Florida Garrison posts on Facebook" loading="lazy" src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2FFloridaGarrison501st%2F&amp;tabs=timeline&amp;width=500&amp;height=600&amp;small_header=true&amp;adapt_container_width=true&amp;hide_cover=true&amp;show_facepile=false" allow="encrypted-media"></iframe>
 		<p><a href="https://www.facebook.com/FloridaGarrison501st/" target="_blank" rel="noopener">See all posts on Facebook</a></p>
+	</section>
+
+</div>
+<div class="col-6 col-12-medium social-col">
+
+	<section>
+		<header>
+			<h2>Instagram Updates</h2>
+		</header>
+		<!-- Instagram's script swaps this for the profile and its latest posts. The link stays if it can't load. -->
+		<blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/floridagarrison501st/" data-instgrm-version="14">
+			<a href="https://www.instagram.com/floridagarrison501st/" target="_blank" rel="noopener">See our posts on Instagram</a>
+		</blockquote>
+		<script async src="https://www.instagram.com/embed.js"></script>
 	</section>
 
 </div>
