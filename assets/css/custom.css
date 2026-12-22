@@ -486,6 +486,10 @@ select:focus-visible,
     opacity: 0.4;
 }
 
+.finder-map .emblem.hidden {
+    opacity: 0;
+}
+
 .finder-legend {
     display: flex;
     flex-wrap: wrap;
