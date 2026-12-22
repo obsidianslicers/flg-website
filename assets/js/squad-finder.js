@@ -158,7 +158,10 @@
 	reset.addEventListener('click', function() {
 		select.value = '';
 		show('');
-		select.focus({ preventScroll: true });
+
+		// This button is now hidden, so keep the keyboard's place at the map. Focusing
+		// the county list instead would open it on iPhones.
+		reset.parentNode.focus({ preventScroll: true });
 	});
 
 	// Turning a tablet or resizing the window can leave the touch layout.
