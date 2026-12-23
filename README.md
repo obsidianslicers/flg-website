@@ -22,6 +22,7 @@ Open <http://localhost:8000>. The roster, troop photos and social feeds load fro
 | --- | --- |
 | The header, menu, banner, social links or copyright text | `index.php` |
 | The home page | `assets/site/home.php` |
+| The "Request Appearance" pop-up | `assets/site/request-dialog.php` and `assets/js/request-dialog.js` |
 | The roster page's layout | `assets/site/roster.php` |
 | How the roster is fetched from the Troop Tracker | `assets/site/data/roster.php` |
 | The troop photo slideshow | `assets/site/slideshow.php` and `assets/js/slideshow.js` |
