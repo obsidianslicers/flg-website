@@ -105,7 +105,7 @@ function navCurrent(string $id, string $pageId): string
 										<p class="banner-eyebrow">501st Legion</p>
 										<h2 class="banner-title">Florida Garrison</h2>
 										<p>The Florida Garrison is a part of a worldwide Star Wars costuming organization, the 501st Legion, and is divided into five squads covering the state.</p>
-										<a href="https://www.501st.com/request.php" class="button-large" target="_blank" rel="noopener">Request Appearance</a><br><br>
+										<a href="https://www.501st.com/request/" class="button-large" id="requestAppearance" target="_blank" rel="noopener">Request Appearance</a><br><br>
 										<div class="social-icons">
 											<a href="https://www.facebook.com/FloridaGarrison501st/" target="_blank" rel="noopener"><img src="assets/images/facebook.png" alt="Facebook"></a>
 											<a href="https://x.com/floridagarrison" target="_blank" rel="noopener"><img src="assets/images/x.svg" alt="X"></a>
@@ -139,6 +139,8 @@ function navCurrent(string $id, string $pageId): string
 
 		</div>
 
+		<?php if ($pageId === 'home') include __DIR__ . '/assets/site/request-dialog.php'; ?>
+
 		<!-- Scripts -->
 			<script src="assets/js/jquery.min.js"></script>
 			<script src="assets/js/browser.min.js"></script>
@@ -146,5 +148,6 @@ function navCurrent(string $id, string $pageId): string
 			<script src="assets/js/util.js"></script>
 			<script src="assets/js/main.js"></script>
 			<script src="assets/js/squad-finder.js"></script>
+			<script src="assets/js/request-dialog.js"></script>
 	</body>
 </html>

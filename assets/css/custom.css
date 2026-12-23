@@ -1017,3 +1017,56 @@ select:focus-visible,
         transition-duration: 0.01ms !important;
     }
 }
+
+/* "Request Appearance" pop-up */
+
+.request-dialog {
+    box-sizing: border-box;
+    width: min(480px, calc(100% - 32px));
+    margin: auto;
+    padding: 32px;
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--blue);
+    background: var(--hull-raised);
+    color: var(--text);
+}
+
+.request-dialog::backdrop {
+    background: rgba(5, 11, 18, 0.8);
+}
+
+.request-dialog h2 {
+    margin: 0 0 12px;
+    color: var(--text-bright);
+    font-family: var(--display);
+    font-size: 30px;
+    line-height: 1.1;
+}
+
+.request-dialog p {
+    margin: 0 0 24px;
+}
+
+.request-actions {
+    display: grid;
+    gap: 12px;
+}
+
+.request-actions .button-large {
+    padding: 15px 16px;
+    font-size: 22px;
+}
+
+.request-actions button {
+    padding: 10px 24px;
+    border: 1px solid var(--blue-deep);
+    background: transparent;
+    color: var(--text-bright);
+    font-family: var(--display);
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.request-actions button:hover {
+    border-color: var(--blue-bright);
+}
