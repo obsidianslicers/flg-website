@@ -1,4 +1,4 @@
-// Explains that the 501st Legion handles appearance requests before sending visitors to its form.
+// Explains that appearance requests go through the Legion's main website before sending visitors there.
 (function () {
 	var link = document.getElementById('requestAppearance'),
 		dialog = document.getElementById('requestDialog');
