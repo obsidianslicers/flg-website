@@ -8,7 +8,7 @@ $sections = garrisonRoster();
 
 	<section class="roster">
 		<header>
-			<h2>Garrison Roster</h2>
+			<h1>Garrison Roster</h1>
 		</header>
 		<div class="roster-search">
 			<label for="rosterSearch">Find a member by name or number</label>
@@ -17,7 +17,7 @@ $sections = garrisonRoster();
 		<p id="rosterEmpty" role="status" hidden>No members match that search.</p>
 		<?php foreach ($sections as $section): ?>
 		<div class="roster-group">
-			<h3><?= htmlspecialchars($section['title']) ?></h3>
+			<h2><?= htmlspecialchars($section['title']) ?></h2>
 			<ul class="roster-grid">
 				<?php foreach ($section['members'] as $member): ?>
 				<li>

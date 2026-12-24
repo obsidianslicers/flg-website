@@ -2,28 +2,28 @@
 $pages = [
 	'home' => [
 		'file' => 'home.php',
-		'title' => 'Florida Garrison | 501st Legion',
-		'description' => 'The Florida Garrison is the Florida unit of the 501st Legion, a worldwide Star Wars costuming organization. Request an appearance, join, or find your local squad.',
+		'title' => 'Florida Garrison | 501st Legion Star Wars Costuming in Florida',
+		'description' => 'The Florida Garrison is the Florida unit of the 501st Legion, the worldwide Star Wars costuming organization. Request an appearance, join, or find your squad.',
 	],
 	'join' => [
 		'file' => 'join.php',
-		'title' => 'Join | Florida Garrison',
-		'description' => 'How to join the Florida Garrison of the 501st Legion: requirements, costumes and your local squad.',
+		'title' => 'Join the 501st Legion in Florida | Florida Garrison',
+		'description' => 'How to join the 501st Legion in Florida: read the membership requirements, choose a Star Wars costume, and meet your local Florida Garrison squad.',
 	],
 	'groups' => [
 		'file' => 'groups.php',
-		'title' => 'Squads and Groups | Florida Garrison',
-		'description' => 'Find the Florida Garrison squad for your county, plus our forums, Discord and Facebook groups.',
+		'title' => 'Find Your Local 501st Legion Squad | Florida Garrison',
+		'description' => 'Find your 501st Legion squad by Florida county, from Pensacola and Jacksonville to Orlando, Tampa and Miami, plus our forums, Discord and Facebook groups.',
 	],
 	'roster' => [
 		'file' => 'roster.php',
-		'title' => 'Roster | Florida Garrison',
-		'description' => 'Members of the Florida Garrison of the 501st Legion.',
+		'title' => 'Member Roster | Florida Garrison, 501st Legion',
+		'description' => 'Look up members of the Florida Garrison, the Florida unit of the 501st Legion, by name or member number.',
 	],
 	'support' => [
 		'file' => 'support.php',
-		'title' => 'App Support | Florida Garrison',
-		'description' => 'Help with the Florida Garrison Troop Tracker app.',
+		'title' => 'Troop Tracker App Support | Florida Garrison',
+		'description' => 'Get help with the Troop Tracker app, used by members of the Florida Garrison of the 501st Legion.',
 	],
 ];
 
@@ -42,6 +42,10 @@ if (!$isKnownPage) {
 	http_response_code(404);
 }
 
+// The one address search engines should list for this page, however the visitor got here.
+$siteUrl = 'https://www.fl501st.com/';
+$canonicalUrl = $pageId === 'home' ? $siteUrl : $siteUrl . 'index.php?page=' . $pageId;
+
 // Marks the menu link for the page being viewed.
 function navCurrent(string $id, string $pageId): string
 {
@@ -57,11 +61,19 @@ function navCurrent(string $id, string $pageId): string
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<?php if ($isKnownPage): ?>
 		<meta name="description" content="<?= $page['description'] ?>" />
+		<link rel="canonical" href="<?= $canonicalUrl ?>" />
+		<meta property="og:site_name" content="Florida Garrison" />
+		<meta property="og:url" content="<?= $canonicalUrl ?>" />
 		<meta property="og:title" content="<?= $page['title'] ?>" />
 		<meta property="og:description" content="<?= $page['description'] ?>" />
 		<meta property="og:type" content="website" />
-		<meta property="og:image" content="https://www.fl501st.com/assets/images/logo.png" />
+		<meta property="og:image" content="<?= $siteUrl ?>assets/images/share.png" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="Florida Garrison, 501st Legion" />
+		<meta name="twitter:card" content="summary_large_image" />
 		<?php endif; ?>
+		<?php if ($pageId === 'home') include __DIR__ . '/assets/site/structured-data.php'; ?>
 		<link rel="icon" type="image/png" href="assets/images/logo.png" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&amp;family=Barlow:wght@400;500&amp;display=swap" />
@@ -79,11 +91,11 @@ function navCurrent(string $id, string $pageId): string
 							<div class="col-12">
 
 								<!-- Logo -->
-									<h1><a href="index.php" id="logo"><img src="assets/images/logo.png" alt="Florida Garrison home" width="100" height="100"></a></h1>
+									<div class="site-logo"><a href="./" id="logo"><img src="assets/images/logo.png" alt="Florida Garrison home" width="100" height="100"></a></div>
 
 								<!-- Nav -->
 									<nav id="nav" aria-label="Main">
-										<a href="index.php"<?= navCurrent('home', $pageId) ?>>Home</a>
+										<a href="./"<?= navCurrent('home', $pageId) ?>>Home</a>
 										<a href="index.php?page=join"<?= navCurrent('join', $pageId) ?>>Join</a>
 										<a href="index.php?page=groups"<?= navCurrent('groups', $pageId) ?>>Squads</a>
 										<a href="index.php?page=roster"<?= navCurrent('roster', $pageId) ?>>Roster</a>
@@ -103,8 +115,8 @@ function navCurrent(string $id, string $pageId): string
 
 									<!-- Banner Copy -->
 										<p class="banner-eyebrow">501st Legion</p>
-										<h2 class="banner-title">Florida Garrison</h2>
-										<p>The Florida Garrison is a part of a worldwide Star Wars costuming organization, the 501st Legion, and is divided into five squads covering the state.</p>
+										<h1 class="banner-title">Florida Garrison</h1>
+										<p>We are the Florida unit of the 501st Legion, the worldwide Star Wars costuming organization. Our five squads cover the whole state, from Pensacola to Key West.</p>
 										<a href="https://www.501st.com/request/" class="button-large" id="requestAppearance" target="_blank" rel="noopener">Request Appearance</a><br><br>
 										<div class="social-icons">
 											<a href="https://www.facebook.com/FloridaGarrison501st/" target="_blank" rel="noopener"><img src="assets/images/facebook.png" alt="Facebook"></a>

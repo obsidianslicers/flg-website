@@ -28,7 +28,8 @@
 			<h2><?= htmlspecialchars($squad['name']) ?></h2>
 			<p><?= htmlspecialchars($squad['area']) ?></p>
 		</header>
-		<p><?= htmlspecialchars(implode(', ', $squad['counties'])) ?></p>
+		<p><strong>Cities include:</strong> <?= htmlspecialchars(implode(', ', $squad['cities'])) ?></p>
+		<p><strong>Counties:</strong> <?= htmlspecialchars(implode(', ', $squad['counties'])) ?></p>
 		<?php foreach ($squad['links'] as $label => $url): ?>
 		<a class="link-button" href="<?= htmlspecialchars($url) ?>" target="_blank" rel="noopener"><?= htmlspecialchars($label) ?></a>
 		<?php endforeach; ?>

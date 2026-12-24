@@ -11,7 +11,11 @@ foreach ($squads as $squadId => $squad) {
 ?>
 <section class="squad-finder" id="squadFinder">
 	<header>
+		<?php if ($pageId === 'groups'): // On the Squads page this is the main heading. ?>
+		<h1>Find Your Squad</h1>
+		<?php else: ?>
 		<h2>Find Your Squad</h2>
+		<?php endif; ?>
 	</header>
 	<div class="finder-grid">
 		<div class="finder-panel">

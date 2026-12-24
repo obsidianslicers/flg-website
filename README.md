@@ -32,6 +32,10 @@ Open <http://localhost:8000>. The roster, troop photos and social feeds load fro
 | Squad names, counties, Facebook links and emblem positions | `assets/site/data/squads.php` |
 | Squad emblems | `assets/images/squads/` |
 | The county map and squad finder | `assets/site/squad-finder.php` and `assets/js/squad-finder.js` |
+| Search listing titles and descriptions | the `$pages` list in `index.php` |
+| What search engines are told about the garrison | `assets/site/structured-data.php` |
+| The picture shown when a link is shared | `assets/images/share.png` (1200 x 630) |
+| The page list for search engines | `sitemap.xml` and `robots.txt` |
 | Colors and styling | `assets/css/custom.css` |
 | Pictures | `assets/images/` |
 | Redirects from old Troop Tracker addresses | `.htaccess` |
@@ -60,6 +64,10 @@ Pages in `assets/site/` appear inside the shared header and footer, at `index.ph
    ```html
    <a href="index.php?page=events"<?= navCurrent('events', $pageId) ?>>Events</a>
    ```
+
+4. Add its address to `sitemap.xml` so search engines find it.
+
+Give each page one `<h1>`, its main heading. Use `<h2>` and below for the rest.
 
 A page that isn't in `$pages` shows "Page Not Found".
 

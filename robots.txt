@@ -1,0 +1,5 @@
+User-agent: *
+# Pieces of pages, not pages
+Disallow: /assets/site/
+
+Sitemap: https://www.fl501st.com/sitemap.xml
