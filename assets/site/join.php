@@ -20,16 +20,16 @@
 			<li>
 				<svg class="join-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 6h28l8 8v44H14z"/><path d="M42 6v8h8"/><path d="M22 24h20M22 33h20M22 42h12"/><path d="M38 47l4 4 8-9"/></svg>
 				<h3>Read how joining works</h3>
-				<p>The 501st Legion sets the membership requirements for every garrison.</p>
-				<a class="link-button" href="https://501st.com/join.php" target="_blank" rel="noopener">How to join, in short</a>
-				<a class="link-button" href="https://databank.501st.com/databank/Join_Us" target="_blank" rel="noopener">Full joining guide</a>
+				<p>The 501st Legion sets the membership requirements for every garrison. You apply on its website once your costume is ready.</p>
+				<a class="link-button" href="https://www.501st.com/how-to-join/" target="_blank" rel="noopener">How to join</a>
+				<a class="link-button" href="https://www.501st.com/join/" target="_blank" rel="noopener">Membership application</a>
 			</li>
 			<li>
 				<svg class="join-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M12 34C12 16 20 6 32 6s20 10 20 28l3 10-7 12H16L9 44z"/><path d="M12 28h40"/><path class="solid" d="M16 32h13l-3 7h-7zM48 32H35l3 7h7z"/><path d="M24 48c5-4 11-4 16 0M28 53h8"/></svg>
 				<h3>Choose a costume</h3>
 				<p>The Costume Reference Library describes each approved costume. Detachments are the Legion's groups for each costume type.</p>
-				<a class="link-button" href="https://databank.501st.com/databank/Costuming:CRL" target="_blank" rel="noopener">Costume Reference Library</a>
-				<a class="link-button" href="https://www.501st.com/resources.php" target="_blank" rel="noopener">List of detachments</a>
+				<a class="link-button" href="https://crls.501st.com/costume-reference-library" target="_blank" rel="noopener">Costume Reference Library</a>
+				<a class="link-button" href="https://www.501st.com/detachments/" target="_blank" rel="noopener">List of detachments</a>
 			</li>
 			<li>
 				<svg class="join-icon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="19" r="8"/><path d="M18 52V42c0-7 6-11 14-11s14 4 14 11v10z"/><circle cx="12" cy="25" r="5"/><circle cx="52" cy="25" r="5"/><path d="M12 48H4v-7c0-5 4-7 9-7M52 48h8v-7c0-5-4-7-9-7"/></svg>
