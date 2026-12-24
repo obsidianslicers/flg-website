@@ -63,8 +63,16 @@ select:focus-visible,
     min-height: 155px;
 }
 
-#header h1 {
+/* The donation page has its own copy of the header, which still uses an h1. */
+#header h1,
+#header .site-logo {
     line-height: 0;
+}
+
+#header .site-logo {
+    position: absolute;
+    left: 0;
+    padding-top: 15px;
 }
 
 #header nav {
@@ -164,7 +172,10 @@ select:focus-visible,
     text-transform: uppercase;
 }
 
-.banner-title {
+/* The banner sits inside #header, so undo what "#header h1" sets for the logo. */
+#header .banner-title {
+    position: static;
+    padding: 0;
     margin: 0 0 20px;
     color: var(--text-bright);
     font-family: var(--display);
@@ -349,6 +360,7 @@ select:focus-visible,
     box-shadow: none;
 }
 
+#content h1,
 #content h2 {
     margin-bottom: 0.5em;
     color: var(--text-bright);
@@ -800,8 +812,13 @@ select:focus-visible,
     margin-bottom: 40px;
 }
 
-#content .roster-group h3 {
+#content .roster-group h2 {
     margin-bottom: 18px;
+    font-size: 1.5em;
+    font-weight: 600;
+    letter-spacing: normal;
+    line-height: 1.2;
+    text-transform: none;
     padding-bottom: 8px;
     border-bottom: 1px solid var(--line);
 }
@@ -933,6 +950,7 @@ select:focus-visible,
 }
 
 @media screen and (max-width: 736px) {
+    #content h1,
     #content h2 {
         font-size: 1.8em;
     }

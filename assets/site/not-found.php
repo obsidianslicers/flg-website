@@ -2,10 +2,10 @@
 
 	<section>
 		<header>
-			<h2>Page Not Found</h2>
+			<h1>Page Not Found</h1>
 		</header>
 		<p>These aren't the droids you're looking for. The page may have moved.</p>
-		<a class="link-button link-button-single" href="index.php">Go to the home page</a>
+		<a class="link-button link-button-single" href="./">Go to the home page</a>
 	</section>
 
 </div>

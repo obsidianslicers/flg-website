@@ -4,7 +4,7 @@
 	<section class="join-intro">
 		<div>
 			<header>
-				<h2>Join the Florida Garrison</h2>
+				<h1>Join the Florida Garrison</h1>
 			</header>
 			<p>We are the Florida Garrison of the 501st Legion, serving Florida since 2001. Three steps get you started.</p>
 			<img class="join-logo" src="assets/images/logo.png" alt="" width="200" height="200">
